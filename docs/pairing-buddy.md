@@ -25,9 +25,10 @@ jumps, keeps conversations in `~/.local/state/pairing-buddy`, and sends code to 
 The models here are personal subscriptions, so it stays off the work machine — the daemon is not
 installed there either.
 
-> `utils.nowork()` is the older predicate and is inverted: it is **true** on the work machine while its
-> callers (amazonq, the gopls/pyright/rust_analyzer gates) read it as "away from work". Tracked as a
-> bead; use `is_work()` for anything new.
+> Two predicates, one meaning: `utils.is_work()` is true on the work machine, and `utils.nowork()` (the
+> older name) is `not is_work()`. The plugin gates on `not is_work()`; everything older gates on
+> `nowork()`. Both say "away from work" now — before, `nowork()` was `IS_WORK == 'Y'`, so the older
+> gates were quietly on at work and off at home.
 
 ## Running the daemon yourself, with no service
 
