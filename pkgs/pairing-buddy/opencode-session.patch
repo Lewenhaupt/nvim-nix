@@ -1,0 +1,36 @@
+--- a/src/models.mjs
++++ b/src/models.mjs
+@@ -89,12 +89,32 @@
+   return {...known, contextWindow: entry.contextWindow, maxTokens: entry.maxTokens};
+ }
+ 
++// OpenCode's gateway (opencode.ai) requires a per-conversation routing header, x-opencode-session, or it refuses
++// the request with 400 MissingSessionID. pi-ai only sends it when the caller passes a sessionId, and Pair passes
++// none, so opencode-go could not be a provider at all. One id per daemon process is enough for routing affinity.
++const OPENCODE_SESSION = 'pairing-buddy-' + process.pid;
++const SESSIONED_CALLS = ['complete', 'completeSimple', 'stream', 'streamSimple'];
++
++/** `models` with a session id on every completion, so pi-ai can add OpenCode's routing header. */
++function withOpenCodeSession(models) {
++  return new Proxy(models, {
++    get(target, prop) {
++      if (SESSIONED_CALLS.includes(prop)) {
++        const original = target[prop].bind(target);
++        return (model, context, options) => original(model, context, {...options, sessionId: options?.sessionId ?? OPENCODE_SESSION});
++      }
++      const value = Reflect.get(target, prop, target);
++      return typeof value === 'function' ? value.bind(target) : value;
++    },
++  });
++}
++
+ /**
+  * `{models, watcher, partner}`: the pi-ai collection and the model of each role. Logins and keys come from
+  * `credentials` (the file `pair auth` writes), and pi-ai refreshes an expired token in it.
+  */
+ export function createPairModels(config, {credentials = fileCredentialStore(authPath())} = {}) {
+-  const models = createModels({credentials});
++  const models = withOpenCodeSession(createModels({credentials}));
+   const providers = new Map(); // a named provider -> its models in use; the Partner's settings win for a shared one
+   let known;
+   for (const role of ['watcher', 'partner']) {

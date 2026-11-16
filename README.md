@@ -24,3 +24,9 @@ All notes about the lazy wrapper are in comments that begin with the string: `NO
   tsgo reports, file watching, and the `vim.g.ts_lsp_force_*` overrides.
 - [docs/vtsls-root-resolution.md](docs/vtsls-root-resolution.md) — the monorepo/workspace root
   resolver used when `vtsls` is the selected server.
+
+## AI
+
+- [docs/pairing-buddy.md](docs/pairing-buddy.md) — the pairing-buddy plugin and its `pair` daemon
+  (`pkgs/pairing-buddy`): work-machine gating, running the daemon by hand instead of a service, the
+  opencode-go / Command Code GOAT model config, and why opencode-go needs a patch.

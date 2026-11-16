@@ -51,6 +51,20 @@
       flake = false;
     };
 
+    # pairing-buddy: an AI pair programmer (daemon + Neovim plugin). Pinned to a release tag, not a
+    # branch: the daemon is built from this same input in pkgs/pairing-buddy, and the two halves speak
+    # one socket protocol. Bumping means the tag here plus the version in pkgs/pairing-buddy/default.nix.
+    "plugins-pairing-buddy" = {
+      url = "github:makefunstuff/pairing-buddy/v0.11.0";
+      flake = false;
+    };
+
+    # its picker for search by meaning (Alt-s); pairing-buddy degrades gracefully without it.
+    "plugins-semantic-grep-nvim" = {
+      url = "github:makefunstuff/semantic-grep.nvim";
+      flake = false;
+    };
+
     "plugins-moody-nvim" = {
       url = "github:svampkorg/moody.nvim";
       flake = false;
@@ -501,6 +515,14 @@
                   name = "amazonq.nvim";
                   plugin = pkgs.neovimPlugins.amazonq-nvim;
                 }
+                {
+                  name = "pairing-buddy";
+                  plugin = pkgs.neovimPlugins.pairing-buddy;
+                }
+                {
+                  name = "semantic-grep-nvim";
+                  plugin = pkgs.neovimPlugins.semantic-grep-nvim;
+                }
               ];
               latex = [
                 vimtex
@@ -770,7 +792,16 @@
 
         # this will make a package out of each of the packageDefinitions defined above
         # and set the default package to the one passed in here.
-        packages = utils.mkAllWithDefault defaultPackage;
+        packages =
+          utils.mkAllWithDefault defaultPackage
+          // {
+            # The pairing-buddy daemon (`pair`). Its Neovim half is the `ai` category's plugin, built
+            # from the same flake input. Usable from home-manager as
+            # `inputs.nvim-nix.packages.${system}.pairing-buddy`.
+            pairing-buddy = pkgs.callPackage ./pkgs/pairing-buddy {
+              src = inputs.plugins-pairing-buddy;
+            };
+          };
 
         # choose your package for devShell
         # and add whatever else you want in it.

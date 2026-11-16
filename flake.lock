@@ -652,6 +652,39 @@
         "type": "github"
       }
     },
+    "plugins-pairing-buddy": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793269683,
+        "narHash": "sha256-4TGjirpkEOwupVJ9oSJa50CddPXZvfOlhSJjG6Ig/I8=",
+        "owner": "makefunstuff",
+        "repo": "pairing-buddy",
+        "rev": "cf0326f73a808231b35eaf90f17919b89a8e027b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "makefunstuff",
+        "ref": "v0.11.0",
+        "repo": "pairing-buddy",
+        "type": "github"
+      }
+    },
+    "plugins-semantic-grep-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793902624,
+        "narHash": "sha256-dG0lTPXMwDZ6nfHsCBe/UgnFKe7jpzQlKQT1op+Jlno=",
+        "owner": "makefunstuff",
+        "repo": "semantic-grep.nvim",
+        "rev": "1e8a4b11950e0a4dd3e8b6f6ea88d0caa2f63007",
+        "type": "github"
+      },
+      "original": {
+        "owner": "makefunstuff",
+        "repo": "semantic-grep.nvim",
+        "type": "github"
+      }
+    },
     "plugins-smart-motion-nvim": {
       "flake": false,
       "locked": {
@@ -819,6 +852,8 @@
         "plugins-moody-nvim": "plugins-moody-nvim",
         "plugins-nvim-oxlint": "plugins-nvim-oxlint",
         "plugins-oil-lsp-diagnostics-nvim": "plugins-oil-lsp-diagnostics-nvim",
+        "plugins-pairing-buddy": "plugins-pairing-buddy",
+        "plugins-semantic-grep-nvim": "plugins-semantic-grep-nvim",
         "plugins-smart-motion-nvim": "plugins-smart-motion-nvim",
         "plugins-snacks-nvim": "plugins-snacks-nvim",
         "plugins-snipe-lsp-nvim": "plugins-snipe-lsp-nvim",
