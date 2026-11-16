@@ -333,28 +333,28 @@ return {
               },
             },
           },
-        },
-        nixd = {
-          enabled = require('nixCatsUtils').isNixCats,
-          mason = not require('nixCatsUtils').isNixCats,
-        },
-        eslint = {
-          mason = not require('nixCatsUtils').isNixCats,
-        },
-        biome = {
-          mason = not require('nixCatsUtils').isNixCats,
-        },
-        gopls = {
-          mason = not require('nixCatsUtils').isNixCats,
-          enabled = require('utils.init').nowork(),
-        },
-        pyright = {
-          mason = not require('nixCatsUtils').isNixCats,
-          enabled = require('utils.init').nowork(),
-        },
-        rust_analyzer = {
-          mason = not require('nixCatsUtils').isNixCats,
-          enabled = require('utils.init').nowork(),
+          nixd = {
+            enabled = require('nixCatsUtils').isNixCats,
+            mason = not require('nixCatsUtils').isNixCats,
+          },
+          eslint = {
+            mason = not require('nixCatsUtils').isNixCats,
+          },
+          biome = {
+            mason = not require('nixCatsUtils').isNixCats,
+          },
+          gopls = {
+            mason = not require('nixCatsUtils').isNixCats,
+            enabled = require('utils.init').nowork(),
+          },
+          pyright = {
+            mason = not require('nixCatsUtils').isNixCats,
+            enabled = require('utils.init').nowork(),
+          },
+          rust_analyzer = {
+            mason = not require('nixCatsUtils').isNixCats,
+            enabled = require('utils.init').nowork(),
+          },
         },
 
         -- you can do any additional lsp server setup here
