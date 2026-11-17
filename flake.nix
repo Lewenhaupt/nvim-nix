@@ -295,7 +295,15 @@
             ];
             rust = [
               rustc
+              # nix's cargo, not rustup's proxy: nvim-lspconfig's rust_analyzer root_dir runs
+              # `cargo metadata` and gives up when it fails, which it does when cargo is a rustup
+              # proxy with no default toolchain.
+              cargo
               rustfmt
+              # Ahead of rustup on PATH on purpose: rustup ships a `rust-analyzer` proxy that
+              # fails with "no default toolchain configured" under nix, and the proxy would
+              # shadow this real binary if it came first.
+              rust-analyzer
               rustup
               clippy
             ];
