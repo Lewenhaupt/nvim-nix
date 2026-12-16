@@ -347,9 +347,22 @@
               # nixpkgs now builds the kulala_http grammar from kulala.nvim's
               # source and exposes it as a dependency of kulala-nvim, so it no
               # longer needs to be built here.
-              all-grammars = pkgs.vimPlugins.nvim-treesitter.withPlugins (
-                plugins: pkgs.vimPlugins.nvim-treesitter.allGrammars
-              );
+              #
+              # nixCats only moves grammar plugins out of the packed start dir and
+              # into its collated rtp entry when their derivation name matches
+              # `vimplugin-treesitter-grammar-*`. Current nixpkgs names them
+              # `nvim-treesitter-grammar-*`, so collating found nothing and every
+              # parser (TypeScript included) was dropped from the lazy rtp. Hand
+              # nixCats one pre-joined plugin carrying the old-style name instead.
+              all-grammars =
+                let
+                  treesitter = pkgs.vimPlugins.nvim-treesitter;
+                  all = treesitter.withAllGrammars;
+                in
+                pkgs.symlinkJoin {
+                  name = "vimplugin-treesitter-grammar-all";
+                  paths = all.passthru.dependencies or [ all ];
+                };
             in
             {
               general = [
@@ -496,6 +509,7 @@
                 telescope-fzf-native-nvim
                 pkgs.neovimPlugins.yankbank-nvim
                 satellite-nvim
+                nvim-treesitter
                 nvim-treesitter-textobjects
                 nvim-treesitter-context
 
